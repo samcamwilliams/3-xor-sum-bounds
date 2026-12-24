@@ -1,0 +1,105 @@
+Mathematical Discoveries, New Records & Lean 4 Proofs
+Copyright (c) 2026 Max Petersen (@mvp593)
+https://github.com/mvp593/math
+
+This repository contains original mathematical bounds, constructions,
+certificates, and Lean 4 formalizations authored by Max Petersen (@mvp593).
+
+Under Section 4(d) of the Apache License, Version 2.0, derivative works and
+redistributions of files from this repository must retain this NOTICE file and
+preserve existing copyright and attribution headers in source files.
+
+Upstream attributions for inherited problem statements, libraries, and prior
+mathematical constructions (including OpenAI's openai/math, Mathlib, and
+community refinement repositories) are preserved in each problem subdirectory's
+README, LICENSE, and NOTICE files.
+
+Modifications
+=============
+This repository is a derivative of mvp593/math at commit
+38f05b9eeec5ea9491bd31ed9270068eb155f87e. In December 2026 Tao He replaced
+the ternary alphabet and transform of that proof by a 14-letter alphabet and
+a new transform, and proved the 3SUM exponent 191979/100000. The files under
+Submission/Boost are new and carry the line "Copyright (c) 2026 Tao He".
+Submission.lean and README.md were rewritten. Inherited files that this proof
+does not use were omitted. All other inherited files are unchanged, and their
+copyright and attribution headers are preserved.
+
+Modifications for the exponent
+5910643642189701387655904663837742746551/3249410257927940024502834842568520812309
+=================================================================================
+In December 2026 Tao He (https://tao-he.com) replaced the construction of the
+previous version (commit 9b0d229f6eacd1619711d93566b55174b3b48526) by a
+reduction to counting over a finite abelian group, evaluated with a compressed
+tensor product whose asymptotic rank is bounded geometrically. The files under
+Submission/Band, Submission/Chord, Submission/Curve, Submission/Joint,
+Submission/Lock, Submission/Mid, Submission/Offset, Submission/Paint,
+Submission/Phase, Submission/Pocket, Submission/Shell, Submission/Strip,
+Submission/Tilt, Submission/Trade, Submission/Turn and Submission/Wheel, and
+Submission/MMBilinear.lean, are new and carry the line
+"Copyright (c) 2026 Tao He". The 38 modules of Submission/Boost that this
+proof does not use were removed; the other 69 are unchanged. Submission.lean
+and README.md were rewritten.
+
+The new construction builds on Section 6 of Yilin Liu, "Deterministic
+Algorithms for 3SUM and Min-Plus Convolution over the Reals",
+hexagon:2612.02029v1 (https://hexagonmath.org/pdf/2612.02029v1): sites whose
+positions are permuted by translations depending on a tag, the site counts as
+a shared label, a fixed local table placed at a fourth point with a variance
+test (taken there from Appendix B of Y. Liu, "Min-plus products via sparse
+modular listing", hexagon:2612.01673v1), and the correction step with offset
+dictionaries. The Lean proof does not assume any result of these manuscripts.
+
+Submission/OAI contains files from OpenAI's openai/math repository
+(https://github.com/openai/math, commit
+0a7d702ba75db81ba09de7600adeefcd637588c1, directories lean/OAI/LinearAlgebra,
+lean/OAI/Geometry and lean/OAI/Probability), licensed under the Apache
+License, Version 2.0; a copy of that license is in Submission/OAI/LICENSE.
+Files whose first line reads "From openai/math" differ from the original only
+in their import paths. Files whose first line reads "Modified from openai/math"
+were also changed for Lean 4.33.1 and for this proof. The other 42 files are
+unchanged.
+
+Modifications for the exponent 909494807/500000000
+==================================================
+Luka Spinoti (https://github.com/LSpinoti) is the lead author of the
+1.818989614 improvement. OpenAI Codex generated the argument, exposition,
+Lean changes and checks. This version derives from Tao He's HtBest/3sum-bound
+at 1fb7e2da07506d887db997e453af2853ae2c047e.
+The row and joint laws, entropy allowances, placement
+prices and word-RAM rates changed. Submission/Chord/Retune.lean supplies
+the new dual norm inequalities. Submission/Chord/Placed.lean transfers
+the original variance certificate to those prices. The original README
+is preserved as UPSTREAM.md. All inherited copyright notices remain.
+Submission/Chord/Expand.lean checks the inherited homogeneous polynomial
+inequalities on a two-variable slice and proves the extension to the full
+orthant by scaling and continuity.
+
+Modifications for the exponent
+3909511745566551144136382736140894016979/2149276565855631650596795212766415898963
+=================================================================================
+In December 2026 Jerry Jiaheng Chen (@CubeJerry) with Google Antigravity
+extended Luka Spinoti's LSpinoti/3sum-bound@ed5aa45c3e3636a1e04d7ddba72863fae1351e86
+(itself extending Tao He's HtBest/3sum-bound@1fb7e2d) by tuning the symmetric
+row-word bias to theta = 31/125000 (248 ppm), strengthening the geometric
+transfer in Submission/Chord/Retune.lean with 17 exact tangent COP rays, a
+10^-6 tightness threshold, and a 32-step Room staircase, re-balancing the
+subgroup interpolation parameter and color prefix in Submission/Paint/Parameters.lean,
+and certifying the least 40-digit rational above the resulting word-RAM rate in
+Submission/Joint/Rounding.lean. All upstream copyright notices, LICENSE,
+NOTICE, and UPSTREAM.md are preserved in full.
+
+Modifications for the exponent
+7531388806440092185778196555765646833421/4140424313277722594926116369851841948924
+=================================================================================
+In December 2026 Rasmus Østergaard (@RasmusRahbekOestergaard-New) extended
+Jerry Jiaheng Chen's 248 ppm version by choosing the geometric certificate
+after the boundary point is known: the old chord certificate is kept inside
+a rectangle of boundary ratios and transferred to the new prices
+(Submission/Chord/Retune.lean), and the polynomial is checked directly with
+the new prices outside it (the new file Submission/Chord/LocalPrice.lean).
+Submission/Chord/Placed.lean combines the two cases. The schedule and
+parameters in Submission/Curve, Submission/Joint, Submission/Paint,
+Submission/Phase and Submission/Shell/Gate.lean were updated to match, and
+Submission.lean, README.md and BREAK.md were rewritten. The earlier README
+is preserved as Chen-README.md. All inherited copyright notices remain.

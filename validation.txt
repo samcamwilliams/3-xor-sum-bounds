@@ -1,0 +1,44 @@
+=== OPT_12 Lean 4.33.1 Verification Log ===
+Timestamp (UTC): 2026-12-24T17:46:24Z
+Toolchain: leanprover/lean4:v4.33.1
+
+=== EndStatement.lean SHA-256 ===
+4291e3f05781cea42f9d672ff73ceac1f6d1a0c3021038e94372fa8f7e1ad987  Submission/EndStatement.lean
+Expected: 4291e3f05781cea42f9d672ff73ceac1f6d1a0c3021038e94372fa8f7e1ad987  Submission/EndStatement.lean
+
+=== grep sorry / admit / axiom ===
+Submission/OAI/LinearAlgebra/TensorSpectrum/Multiplicative/Finite.lean:9:it is not an axiom or a completed character-existence result.
+Submission/OAI/LinearAlgebra/SpectralBooks/PriceLimit.lean:150:/-- If the original prices on each placement of distinct sites admit a common
+Submission/OAI/Geometry/HyperbolicGroups/TangentCone.lean:64:/-- The required radial metric law, with no asserted CAT(0) axiom.
+
+=== lake env lean Submission.lean ===
+'Race.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Race.improves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Race.improves390' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Race.beatsLeaderboard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Race.beatsIssue432Exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Race.beatsProve2MeFan15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Race.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boost.Joint.Rounding.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Race.belowTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== lake env lean VerifyTarget.lean ===
+Race.bound :
+  EndStatement.ThreeSum.SolvedInTime
+    (9999999999999999999999690751502664301710 / 5497557528813352946000978989605400000001)
+Race.beatsLeaderboard :
+  9999999999999999999999690751502664301710 / 5497557528813352946000978989605400000001 <
+    18189896065625534032 / 10000000000000000000
+Race.belowTarget :
+  9999999999999999999999690751502664301710 / 5497557528813352946000978989605400000001 < 9094948027 / 5000000000
+'Race.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Race.beatsLeaderboard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Race.belowTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== lake env lean Prove2MeCheck.lean ===
+'TrulySubquadratic3SUM.opt12_6054' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrulySubquadratic3SUM.opt12_6053999999991' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Disk usage (df -h /) ===
+Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s1s1   3.6Ti    13Gi    38Gi    26%    493k  393M    0%   /
