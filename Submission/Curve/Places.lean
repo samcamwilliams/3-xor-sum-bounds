@@ -2,7 +2,10 @@
 /- Modified 2026-12-20 by Jerry Jiaheng Chen (@CubeJerry) with Google Antigravity
    for a 248 ppm row bias and tangent-ray repricing. See PROOF.md. -/
 /- Copyright (c) 2026 Tao He. Apache-2.0; see LICENSE and NOTICE. -/
+/- OPT_12 direct Selection (ρ = 1, no Retune) for 3SUM (Z) < 1.81898960540. -/
+/- Copyright (c) 2026 Tao He. Apache-2.0; see LICENSE and NOTICE. -/
 import Submission.Chord.Coupon
+import Submission.Chord.CouponNew
 import Submission.Chord.Saved
 import Submission.Chord.Placed
 import Submission.Curve.COP
@@ -18,15 +21,15 @@ namespace Boost.Curve
 open OAI.HyperbolicObstruction OAI.LinearAlgebra.SpectralBooks
 open SiteTensor
 
-private theorem directSelect (coupon : Boost.Chord.Coupon Boost.Chord.Mirror.dims) :
-    Boost.Chord.Selection Boost.Chord.Mirror.dims := by
+private theorem directSelect (coupon : Boost.Chord.Coupon Boost.Chord.Mirror.dimsNew) :
+    Boost.Chord.Selection Boost.Chord.Mirror.dimsNew := by
   intro x y z hx hy hz
-  refine ⟨Boost.Chord.Mirror.dims, fun _ _ _ => True, Boost.Chord.Mirror.dims_sound, ?_, trivial, coupon x y z hx hy hz⟩
+  refine ⟨Boost.Chord.Mirror.dimsNew, fun _ _ _ => True, Boost.Chord.Mirror.dimsNew_sound, ?_, trivial, coupon x y z hx hy hz⟩
   intro s t r S T R i j k sn tn rn hs ht hr hT hR cop hi hj hk pi pk ei ek _
   right
   refine ⟨1, zero_le_one, by simp, ?_⟩
-  have hl := mul_le_mul_of_nonneg_left ht (Nat.cast_nonneg (α := ℝ) Boost.Chord.Mirror.dims.l)
-  have hm := mul_le_mul_of_nonneg_left hr (Nat.cast_nonneg (α := ℝ) Boost.Chord.Mirror.dims.m)
+  have hl := mul_le_mul_of_nonneg_left ht (Nat.cast_nonneg (α := ℝ) Boost.Chord.Mirror.dimsNew.l)
+  have hm := mul_le_mul_of_nonneg_left hr (Nat.cast_nonneg (α := ℝ) Boost.Chord.Mirror.dimsNew.m)
   linarith
 
 private theorem scaled (φ : Character) {r : ℝ} (hr : 0 ≤ r) (hr1 : r < 1) :
@@ -51,8 +54,8 @@ theorem placed (φ : Character)
     {r : ℝ} (hr : 0 ≤ r) (hr1 : r < 1) :
     ∃ (X : Type) (_ : MetricSpace X) (P : SpectralPlacementPrices ℚ X) (a b c o : X),
       (∀ T : Raw.{0} (Fin 3) ℚ, P.price T ![a,b,c] = rawLogPrice φ r T) ∧
-      0*dist b c + 26679242752596049393208504906917028251920822746403171663414563971247664793423328785668432291*dist c a + 20420809493166104549923819609181110733414513519511357926661204591702332570066361127669538867*dist a b +
-      (69332736238446789262175133290916673446716582976880572027803939567684110279506564104492515493*dist o a + 140262038708218834229831866825431469510693449229577086985376274852005549130588454437462039591*dist o b + 89753545731612893812098952900097784180131096496391929954465144159386442849572925232162054359*dist o c) ≤ 161406059453269661690700543565109474663840597161503365845506897769466423945053339472548523286 := by
+      0*dist b c + 26679238996056207897912122293329113619208308082391803435139307351903448281243662045686363586*dist c a + 20420491618043114367984541862901891863417635272134555719479434343571675912387630231197120423*dist a b +
+      (69333058032703269157339394633971234974556792750820040878913486691878572240832698434363041252*dist o a + 140262359281058167285591191895095761840513256047640470860615902899684437785626375913223342161*dist o b + 89753549650746383525323936496873126837974428022954596598392921035450248153220328665560161674*dist o c) ≤ 161406065776692199916864644611770471094663599439063095470356746461688400874059582971365152469 := by
   obtain ⟨X,inst,P,p,complete,g,distp,hp⟩ :=
     SpectralPlacementPrices.realize_finite_point_geodesic φ r hr
   have paid (T : Raw.{0} (Fin 3) ℚ) : P.price T p = rawLogPrice φ r T := by
@@ -69,10 +72,10 @@ theorem placed (φ : Character)
   have hc := P.catZero_of_truncatedIdentity g
     (Fermion.truncatedIdentity_of_laurent Fermion.laurentCrossingIdentity)
   obtain ⟨h₀,h₁,h₂,cp⟩ := scaled φ hr hr1
-  obtain ⟨o,ho⟩ := Boost.Chord.repriced Boost.Chord.saved (directSelect Boost.Chord.Mirror.coupon) P hc (p 0) (p 1) (p 2) (hdg.le.trans hr1.le)
+  obtain ⟨o,ho⟩ := Boost.Chord.repriced Boost.Chord.saved (directSelect Boost.Chord.Mirror.couponNw) P hc (p 0) (p 1) (p 2) (hdg.le.trans hr1.le)
     (by rw [distp]; exact h₀) (by rw [distp]; exact h₁) (by rw [distp]; exact h₂)
     (by simp_rw [distp]; exact cp)
-  norm_num [Boost.Chord.Mirror.dims] at ho
+  norm_num [Boost.Chord.Mirror.dimsNew] at ho
   refine ⟨X,inst,P,p 0,p 1,p 2,o,?_,by simpa using ho⟩
   rw [show ![p 0,p 1,p 2] = p by funext i; fin_cases i <;> rfl]
   exact paid

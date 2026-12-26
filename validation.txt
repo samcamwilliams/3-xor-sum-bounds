@@ -1,17 +1,1030 @@
-=== OPT_12 Lean 4.33.1 Verification Log ===
-Timestamp (UTC): 2026-12-24T17:46:24Z
-Toolchain: leanprover/lean4:v4.33.1
+=== Preflight Audit ===
+EndStatement.lean SHA-256: 4291e3f05781cea42f9d672ff73ceac1f6d1a0c3021038e94372fa8f7e1ad987 (PASS)
+Toolchain: leanprover/lean4:v4.33.1 (PASS)
+Mathlib rev: 0df444a360eaa60ab8c11dca51a86af692955474 (PASS)
+plan_sources('Submission'): 973 local modules, acyclic, no reserved imports (PASS)
+Bound: 1883799112582219444554276157557467858643/1035629400129171912428911630540604384195 (reduced, 40/40 digits, PASS)
+Diff vs #433 (OPT_12): changed=15 added=32 removed=0 token_diff=2 constants_only=False (PASS)
+Missing credit lines: 0 (PASS)
 
-=== EndStatement.lean SHA-256 ===
-4291e3f05781cea42f9d672ff73ceac1f6d1a0c3021038e94372fa8f7e1ad987  Submission/EndStatement.lean
-Expected: 4291e3f05781cea42f9d672ff73ceac1f6d1a0c3021038e94372fa8f7e1ad987  Submission/EndStatement.lean
+=== lake build Submission (rc=0, 30.14s) ===
+⚠ [8708/9679] Replayed Submission.OAI.LinearAlgebra.SpectralBooks.Increment
+warning: Submission/OAI/LinearAlgebra/SpectralBooks/Increment.lean:97:8: This simp argument is unused:
+  sq_eq_zero_iff
 
-=== grep sorry / admit / axiom ===
-Submission/OAI/LinearAlgebra/TensorSpectrum/Multiplicative/Finite.lean:9:it is not an axiom or a completed character-existence result.
-Submission/OAI/LinearAlgebra/SpectralBooks/PriceLimit.lean:150:/-- If the original prices on each placement of distinct sites admit a common
-Submission/OAI/Geometry/HyperbolicGroups/TangentCone.lean:64:/-- The required radial metric law, with no asserted CAT(0) axiom.
+Hint: Omit it from the simp argument list.
+  [apply] simp [sub_eq_zero]
 
-=== lake env lean Submission.lean ===
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Submission/OAI/LinearAlgebra/SpectralBooks/Increment.lean:116:8: This simp argument is unused:
+  sq_eq_zero_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [sub_eq_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8765/9679] Replayed Submission.OAI.LinearAlgebra.SpectralBooks.IntersectingSubmodularity
+warning: Submission/OAI/LinearAlgebra/SpectralBooks/IntersectingSubmodularity.lean:46:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [8804/9679] Replayed Submission.OAI.LinearAlgebra.SpectralBooks.CubeTable.CubeCost
+warning: Submission/OAI/LinearAlgebra/SpectralBooks/CubeTable/CubeCost.lean:92:54: Unused tactic linter: `congr 1 <;> ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Submission/OAI/LinearAlgebra/SpectralBooks/CubeTable/CubeCost.lean:92:54: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [8855/9679] Replayed Submission.Chord.Jet
+warning: Submission/Chord/Jet.lean:86:0: automatically included section variable(s) unused in theorem `Boost.Chord.Tile.const`:
+  t
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit t in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/Chord/Jet.lean:125:8: automatically included section variable(s) unused in theorem `_private.Submission.Chord.Jet.0.Boost.Chord.Tile.div_pos`:
+  t
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit t in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8975/9679] Replayed Submission.Curve.Aim
+warning: Submission/Curve/Aim.lean:18:13: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Submission/Curve/Aim.lean:18:26: Variable name `hr1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [9088/9679] Replayed Submission.Boost.Radix
+info: Submission/Boost/Radix.lean:106:0: 'Boost.Radix.enum_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Submission/Boost/Radix.lean:107:0: 'Boost.Radix.all_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Submission/Boost/Radix.lean:108:0: 'Boost.Radix.code_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9100/9679] Replayed Submission.ThreeSum.TernaryPairedSupport
+warning: Submission/ThreeSum/TernaryPairedSupport.lean:40:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Submission/ThreeSum/TernaryPairedSupport.lean:111:0: automatically included section variable(s) unused in theorem `ThreeSum.TernaryPairedSupport.taggedEndpoints_independent`:
+  [Fintype K]
+  [Fintype V]
+  [Fintype W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype K] [Fintype V] [Fintype W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9101/9679] Replayed Submission.ThreeSum.HashFamily
+warning: Submission/ThreeSum/HashFamily.lean:151:8: automatically included section variable(s) unused in theorem `ThreeSum.HashFamily.hashMap_apply`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/ThreeSum/HashFamily.lean:310:47: Variable name `huv` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _huv
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Submission/ThreeSum/HashFamily.lean:383:0: automatically included section variable(s) unused in theorem `ThreeSum.HashFamily.incidenceCount_eq_sum`:
+  [Fintype Ω]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Ω] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/ThreeSum/HashFamily.lean:396:0: automatically included section variable(s) unused in theorem `ThreeSum.HashFamily.incidenceCount_mono`:
+  [Fintype Ω]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Ω] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/ThreeSum/HashFamily.lean:449:0: automatically included section variable(s) unused in theorem `ThreeSum.HashFamily.badPartners_card_le`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/ThreeSum/HashFamily.lean:460:23: This simp argument is unused:
+  or_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [badPartners]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Submission/ThreeSum/HashFamily.lean:471:0: automatically included section variable(s) unused in theorem `ThreeSum.HashFamily.raw_first_moment`:
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/ThreeSum/HashFamily.lean:582:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Submission/ThreeSum/HashFamily.lean:752:0: automatically included section variable(s) unused in theorem `ThreeSum.HashFamily.trimmed_first_moment`:
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9102/9679] Replayed Submission.ThreeSum.TernaryOriginalRowMenu
+warning: Submission/ThreeSum/TernaryOriginalRowMenu.lean:26:0: automatically included section variable(s) unused in theorem `ThreeSum.TernaryOriginalRowMenu.vectorPoly_injective`:
+  [Fintype K]
+  [Fintype E]
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype K] [Fintype E] [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/ThreeSum/TernaryOriginalRowMenu.lean:32:0: automatically included section variable(s) unused in theorem `ThreeSum.TernaryOriginalRowMenu.vectorPoly_natDegree_le`:
+  [Fintype K]
+  [Fintype E]
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype K] [Fintype E] [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/ThreeSum/TernaryOriginalRowMenu.lean:47:27: This simp argument is unused:
+  smul_mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Submission/ThreeSum/TernaryOriginalRowMenu.lean:49:27: This simp argument is unused:
+  mul_smul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Submission/ThreeSum/TernaryOriginalRowMenu.lean:51:0: automatically included section variable(s) unused in theorem `ThreeSum.TernaryOriginalRowMenu.pairing_injective`:
+  [Fintype K]
+  [Fintype E]
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype K] [Fintype E] [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/ThreeSum/TernaryOriginalRowMenu.lean:145:0: automatically included section variable(s) unused in theorem `ThreeSum.TernaryOriginalRowMenu.menuEvent_card_eq_sum`:
+  [Fintype K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/ThreeSum/TernaryOriginalRowMenu.lean:207:0: automatically included section variable(s) unused in theorem `ThreeSum.TernaryOriginalRowMenu.row_eq_dot`:
+  [Fintype K]
+  [Fintype E]
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype K] [Fintype E] [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/ThreeSum/TernaryOriginalRowMenu.lean:216:0: automatically included section variable(s) unused in theorem `ThreeSum.TernaryOriginalRowMenu.proper_span_annihilator`:
+  [Fintype K]
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype K] [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9103/9679] Replayed Submission.ThreeSum.TernaryCoverRelations
+warning: Submission/ThreeSum/TernaryCoverRelations.lean:94:54: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [9104/9679] Replayed Submission.ThreeSum.TernaryCoverUniformRank
+warning: Submission/ThreeSum/TernaryCoverUniformRank.lean:24:0: automatically included section variable(s) unused in theorem `ThreeSum.TernaryCoverUniformRank.mem_relationSpace_columnSpan`:
+  [Fintype σ]
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype σ] [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9106/9679] Replayed Submission.ThreeSum.TernaryCoverHashes
+warning: Submission/ThreeSum/TernaryCoverHashes.lean:32:0: automatically included section variable(s) unused in theorem `ThreeSum.TernaryCoverHashes.vector_sum`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/ThreeSum/TernaryCoverHashes.lean:39:0: automatically included section variable(s) unused in theorem `ThreeSum.TernaryCoverHashes.pair_relation`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/ThreeSum/TernaryCoverHashes.lean:151:69: This simp argument is unused:
+  and_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [linearHash, HashFamily.hashMap_apply, Fin.forall_fin_succ, and_left_comm, and_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9107/9679] Replayed Submission.ThreeSum.TernaryCoverTrimming
+warning: Submission/ThreeSum/TernaryCoverTrimming.lean:33:0: automatically included section variable(s) unused in theorem `ThreeSum.TernaryCoverTrimming.loadedMass_eq`:
+  [DecidableEq ι]
+  [Fintype K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [Fintype K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/ThreeSum/TernaryCoverTrimming.lean:119:0: automatically included section variable(s) unused in theorem `ThreeSum.TernaryCoverTrimming.heavyEvent_markov`:
+  [DecidableEq ι]
+  [Fintype K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [Fintype K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9108/9679] Replayed Submission.ThreeSum.TernaryCoverFibers
+warning: Submission/ThreeSum/TernaryCoverFibers.lean:55:0: automatically included section variable(s) unused in theorem `ThreeSum.TernaryCoverFibers.untrimmed_output_count`:
+  [Fintype K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9109/9679] Replayed Submission.ThreeSum.TernaryCoverRetained
+warning: Submission/ThreeSum/TernaryCoverRetained.lean:31:0: automatically included section variable(s) unused in theorem `ThreeSum.TernaryCoverRetained.hits_card_le`:
+  [DecidableEq A]
+  [DecidableEq B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] [DecidableEq B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9113/9679] Replayed Submission.ThreeSum.TernaryPairedPotential
+warning: Submission/ThreeSum/TernaryPairedPotential.lean:23:0: automatically included section variable(s) unused in theorem `ThreeSum.TernaryPairedPotential.exists_nonsingular_column_selection`:
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/ThreeSum/TernaryPairedPotential.lean:140:26: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Submission/ThreeSum/TernaryPairedPotential.lean:140:28: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9114/9679] Replayed Submission.ThreeSum.TernaryPairedSupportConcrete
+warning: Submission/ThreeSum/TernaryPairedSupportConcrete.lean:59:0: automatically included section variable(s) unused in theorem `ThreeSum.TernaryPairedSupportConcrete.cast_tupleMatrix`:
+  [Fintype P]
+  [Fintype K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype P] [Fintype K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/ThreeSum/TernaryPairedSupportConcrete.lean:91:0: automatically included section variable(s) unused in theorem `ThreeSum.TernaryPairedSupportConcrete.mode_eq_of_singleton_source_hashes`:
+  [Fintype P]
+  [Fintype K]
+  [Fintype W]
+  [DecidableEq D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype P] [Fintype K] [Fintype W] [DecidableEq D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9115/9679] Replayed Submission.ThreeSum.TernaryPairedTensor
+warning: Submission/ThreeSum/TernaryPairedTensor.lean:25:0: automatically included section variable(s) unused in theorem `ThreeSum.TernaryPairedTensor.det_row_expansion`:
+  [Fintype P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/ThreeSum/TernaryPairedTensor.lean:76:20: This simp argument is unused:
+  Int.natCast_natAbs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [minorWeight, sq_abs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Submission/ThreeSum/TernaryPairedTensor.lean:113:13: This simp argument is unused:
+  Nat.cast_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [rowWeight_intCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9127/9679] Replayed Submission.ThreeSum.TernaryExtensionEncoding
+warning: Submission/ThreeSum/TernaryExtensionEncoding.lean:59:8: This simp argument is unused:
+  Nat.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.card_zmod]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Submission/ThreeSum/TernaryExtensionEncoding.lean:59:21: This simp argument is unused:
+  Nat.card_zmod
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.card_fun]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Submission/ThreeSum/TernaryExtensionEncoding.lean:93:0: automatically included section variable(s) unused in theorem `ThreeSum.TernaryExtensionEncoding.ofDigits_ofFn_mod`:
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9130/9679] Replayed Submission.ThreeSum.TernaryExtensionDecoded
+warning: Submission/ThreeSum/TernaryExtensionDecoded.lean:21:29: This simp argument is unused:
+  List.getElem?_ofFn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [xs, List.head?_drop, i.isLt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9146/9679] Replayed Submission.ThreeSum.TernaryMonicCodes
+warning: Submission/ThreeSum/TernaryMonicCodes.lean:20:4: This simp argument is unused:
+  Nat.mod_eq_of_lt (Fact.out : p.Prime).one_lt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [monicVector, Nat.ofDigits_append, ZMod.val_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9151/9679] Replayed Submission.ThreeSum.Greedy
+warning: Submission/ThreeSum/Greedy.lean:22:0: automatically included section variable(s) unused in theorem `ThreeSum.Cover.selectMap_mem`:
+  [DecidableEq U]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq U] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/ThreeSum/Greedy.lean:33:0: automatically included section variable(s) unused in theorem `ThreeSum.Cover.selectMap_max`:
+  [DecidableEq U]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq U] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/ThreeSum/Greedy.lean:58:0: automatically included section variable(s) unused in theorem `ThreeSum.Cover.greedyChoices_length`:
+  [DecidableEq U]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq U] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/ThreeSum/Greedy.lean:65:0: automatically included section variable(s) unused in theorem `ThreeSum.Cover.greedyState_spec`:
+  [DecidableEq U]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq U] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/ThreeSum/Greedy.lean:166:2: Try `simp at hmem` instead of `simpa using hmem`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [9152/9679] Replayed Submission.ThreeSum.LocalHashMoments
+warning: Submission/ThreeSum/LocalHashMoments.lean:215:0: automatically included section variable(s) unused in theorem `ThreeSum.LocalHashMoments.mem_allWeights`:
+  [Field K]
+  [Fintype K]
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Field K] [Fintype K] [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9165/9679] Replayed Submission.ThreeSum.LightExtensionQuotientPredicate
+warning: Submission/ThreeSum/LightExtensionQuotientPredicate.lean:138:45: This simp argument is unused:
+  ha0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Limits.Addr, abs_le, -abs_mul, get, ha1, ha2, ha6, h0, h1, h2, h6]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Submission/ThreeSum/LightExtensionQuotientPredicate.lean:159:45: This simp argument is unused:
+  ha0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Limits.Addr, abs_le, -abs_mul, get, ha1, ha2, ha7, hh0, hh1, hh2, hh7]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Submission/ThreeSum/LightExtensionQuotientPredicate.lean:195:45: This simp argument is unused:
+  ha0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Limits.Addr, abs_le, -abs_mul, get, ha1, ha2, ha3, ha4, ha5, ha6, ha7, ha8, ha9, hhh0, hhh1, hhh3, hhh4,
+    hhh5, hhh6, hhh7, hhh8, hhh9]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Submission/ThreeSum/LightExtensionQuotientPredicate.lean:195:53: This simp argument is unused:
+  ha2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Limits.Addr, abs_le, -abs_mul, get, ha0, ha1, ha3, ha4, ha5, ha6, ha7, ha8, ha9, hhh0, hhh1, hhh3, hhh4,
+    hhh5, hhh6, hhh7, hhh8, hhh9]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Submission/ThreeSum/LightExtensionQuotientPredicate.lean:138:74: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Submission/ThreeSum/LightExtensionQuotientPredicate.lean:139:43: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Submission/ThreeSum/LightExtensionQuotientPredicate.lean:159:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Submission/ThreeSum/LightExtensionQuotientPredicate.lean:160:43: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Submission/ThreeSum/LightExtensionQuotientPredicate.lean:195:131: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Submission/ThreeSum/LightExtensionQuotientPredicate.lean:196:43: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [9173/9679] Replayed Submission.ThreeSum.LightPairSearch
+warning: Submission/ThreeSum/LightPairSearch.lean:77:51: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [first, hz, hgc, update_frame_setLocal, hr']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Submission/ThreeSum/LightPairSearch.lean:80:44: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [first, hnz, update_frame_setLocal]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9174/9679] Replayed Submission.ThreeSum.LightPairSearchMain
+warning: Submission/ThreeSum/LightPairSearchMain.lean:40:22: This simp argument is unused:
+  Inv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [first, update_frame_setLocal]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9175/9679] Replayed Submission.ThreeSum.LightPairSearchProgram
+warning: Submission/ThreeSum/LightPairSearchProgram.lean:24:18: This simp argument is unused:
+  List.getElem?_append_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [program]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Submission/ThreeSum/LightPairSearchProgram.lean:26:18: This simp argument is unused:
+  List.getElem?_append_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [program]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9176/9679] Replayed Submission.ThreeSum.LightExtensionQuotientSearch
+warning: Submission/ThreeSum/LightExtensionQuotientSearch.lean:81:45: Unused tactic linter: `contradiction` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Submission/ThreeSum/LightExtensionQuotientSearch.lean:81:45: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [9178/9679] Replayed Submission.ThreeSum.TernaryExtensionSearchCorrect
+warning: Submission/ThreeSum/TernaryExtensionSearchCorrect.lean:50:49: Variable name `he` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _he
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9182/9679] Replayed Submission.ThreeSum.TernaryExtensionSeedSemantics
+warning: Submission/ThreeSum/TernaryExtensionSeedSemantics.lean:85:0: automatically included section variable(s) unused in theorem `ThreeSum.TernaryExtensionEncoding.rowMenu_coefficient`:
+  [Fintype (AdjoinRoot f)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype (AdjoinRoot f)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/ThreeSum/TernaryExtensionSeedSemantics.lean:90:55: This simp argument is unused:
+  LinearMap.coe_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [LinearMap.comp_apply, LinearMap.flip_apply, AddHom.coe_mk, LinearMap.pi_apply,
+    LinearMap.proj_apply, LinearMap.restrictScalars_apply, Polynomial.ofFn_eq_sum_monomial, map_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Submission/ThreeSum/TernaryExtensionSeedSemantics.lean:90:72: This simp argument is unused:
+  AddHom.coe_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [LinearMap.comp_apply, LinearMap.flip_apply, LinearMap.coe_mk, LinearMap.pi_apply,
+    LinearMap.proj_apply, LinearMap.restrictScalars_apply, Polynomial.ofFn_eq_sum_monomial, map_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [9195/9679] Replayed Submission.Joint.Code
+info: Submission/Joint/Code.lean:88:0: 'Boost.Joint.code_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Submission/Joint/Code.lean:89:0: 'Boost.Joint.design_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Submission/Joint/Code.lean:90:0: 'Boost.Joint.design_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9199/9679] Replayed Submission.Offset.JoinGroup
+info: Submission/Offset/JoinGroup.lean:95:0: 'Boost.Offset.group_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9201/9679] Replayed Submission.Offset.JoinFlat
+info: Submission/Offset/JoinFlat.lean:78:0: 'Boost.Offset.flatten_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9202/9679] Replayed Submission.Offset.Join
+info: Submission/Offset/Join.lean:108:0: 'Boost.Offset.join_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9206/9679] Replayed Submission.Offset.ExceptBatch
+info: Submission/Offset/ExceptBatch.lean:77:0: 'Boost.Offset.sideAnswers_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9211/9679] Replayed Submission.Offset.ExceptBounds
+info: Submission/Offset/ExceptBounds.lean:69:0: 'Boost.Offset.planDuels_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Submission/Offset/ExceptBounds.lean:70:0: 'Boost.Offset.planDuels_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9213/9679] Replayed Submission.Offset.Except
+info: Submission/Offset/Except.lean:38:0: 'Boost.Offset.planDuels_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Submission/Offset/Except.lean:39:0: 'Boost.Offset.correction_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9244/9679] Replayed Submission.Joint.Whole
+warning: Submission/Joint/Whole.lean:28:0: automatically included section variable(s) unused in theorem `Boost.Joint.JobsOK.pull`:
+  [AddCommGroup G]
+  [AddCommGroup C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] [AddCommGroup C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ℹ [9252/9679] Replayed Submission.Joint.ListJoin
+info: Submission/Joint/ListJoin.lean:140:0: 'Boost.Joint.Listed.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9256/9679] Replayed Submission.Mid.Right
+warning: Submission/Mid/Right.lean:41:0: automatically included section variable(s) unused in theorem `Boost.Mid.SlotOK.pull`:
+  [AddCommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/Mid/Right.lean:45:0: automatically included section variable(s) unused in theorem `Boost.Mid.Hot.pull`:
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9257/9679] Replayed Submission.Wheel.Defs
+warning: Submission/Wheel/Defs.lean:61:0: automatically included section variable(s) unused in theorem `Boost.Wheel.SlotOK.pull`:
+  [AddCommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ℹ [9307/9679] Replayed Submission.Strip.Shear
+info: Submission/Strip/Shear.lean:121:0: 'Boost.Strip.shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9308/9679] Replayed Submission.Joint.LinearProof
+info: Submission/Joint/LinearProof.lean:391:0: 'Boost.Joint.linear_goal' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9319/9679] Replayed Submission.Shell.Records
+warning: Submission/Shell/Records.lean:86:0: automatically included section variable(s) unused in theorem `Boost.Shell.RowsOf.unpack_id`:
+  [Fintype G]
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ℹ [9323/9679] Replayed Submission.Shell.PassProof
+info: Submission/Shell/PassProof.lean:97:0: 'Boost.Shell.pass_goal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9329/9679] Replayed Submission.Shell.Mass
+info: Submission/Shell/Mass.lean:154:0: 'Boost.Shell.support_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9359/9679] Replayed Submission.Phase.Complete
+info: Submission/Phase/Complete.lean:14:0: 'Boost.Phase.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Submission/Phase/Complete.lean:15:0: 'Boost.Phase.offer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9361/9679] Replayed Submission.Phase.Bills
+info: Submission/Phase/Bills.lean:106:0: 'Boost.Phase.Bills.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Submission/Phase/Bills.lean:107:0: 'Boost.Phase.Bills.rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9363/9679] Replayed Submission.Paint.Mix
+warning: Submission/Paint/Mix.lean:56:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9365/9679] Replayed Submission.Paint.Orbit
+warning: Submission/Paint/Orbit.lean:41:0: automatically included section variable(s) unused in theorem `Boost.Paint.mass_le`:
+  [AddCommGroup C]
+  [Fintype G]
+  [Fintype C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup C] [Fintype G] [Fintype C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/Paint/Orbit.lean:50:0: automatically included section variable(s) unused in theorem `Boost.Paint.mix_load`:
+  [AddCommGroup C]
+  [Fintype G]
+  [Fintype C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup C] [Fintype G] [Fintype C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9366/9679] Replayed Submission.Paint.Survey
+warning: Submission/Paint/Survey.lean:25:0: automatically included section variable(s) unused in theorem `Boost.Paint.accept_fast`:
+  [AddCommGroup C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/Paint/Survey.lean:38:0: automatically included section variable(s) unused in theorem `Boost.Paint.sieved_fast`:
+  [Fintype G]
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ℹ [9367/9679] Replayed Submission.Paint.SelectProof
+info: Submission/Paint/SelectProof.lean:226:0: 'Boost.Paint.select_goal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9368/9679] Replayed Submission.Paint.Fee
+info: Submission/Paint/Fee.lean:205:0: 'Boost.Paint.fee_goal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9369/9679] Replayed Submission.Paint.Equal
+info: Submission/Paint/Equal.lean:105:0: 'Boost.Paint.same_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9371/9679] Replayed Submission.Paint.Film
+info: Submission/Paint/Film.lean:131:0: 'Boost.Paint.film_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Submission/Paint/Film.lean:132:0: 'Boost.Paint.film_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9374/9679] Replayed Submission.Shell.Bundle
+warning: Submission/Shell/Bundle.lean:34:21: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9376/9679] Replayed Submission.Shell.Route
+warning: Submission/Shell/Route.lean:81:0: automatically included section variable(s) unused in theorem `Boost.Shell.Graph.gate_one`:
+  [Fintype G]
+  [Fintype E]
+  [Fintype C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [Fintype E] [Fintype C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9377/9679] Replayed Submission.Shell.Single
+warning: Submission/Shell/Single.lean:17:0: automatically included section variable(s) unused in theorem `Boost.Shell.Graph.box_bound`:
+  [Fintype C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/Shell/Single.lean:97:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+ℹ [9382/9679] Replayed Submission.Shell.Compress
+info: Submission/Shell/Compress.lean:141:0: 'Boost.Shell.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9386/9679] Replayed Submission.ThreeSum.TernarySignedDigits
+warning: Submission/ThreeSum/TernarySignedDigits.lean:36:13: `Nat.add_div_le_add_div` has been deprecated: Use `Nat.div_add_div_le_add_div` instead
+⚠ [9388/9679] Replayed Submission.ThreeSum.TernarySignedModes
+warning: Submission/ThreeSum/TernarySignedModes.lean:23:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Submission/ThreeSum/TernarySignedModes.lean:31:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [9389/9679] Replayed Submission.ThreeSum.TernaryCarryCode
+warning: Submission/ThreeSum/TernaryCarryCode.lean:51:37: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [9392/9679] Replayed Submission.ThreeSum.Radix
+warning: Submission/ThreeSum/Radix.lean:53:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [9398/9679] Replayed Submission.ThreeSum.LightSubsetAddress
+warning: Submission/ThreeSum/LightSubsetAddress.lean:76:49: Try `simp at h` instead of `simpa using h`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Submission/ThreeSum/LightSubsetAddress.lean:109:63: Try `simp at h` instead of `simpa using h`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [9399/9679] Replayed Submission.ThreeSum.LightMaskErase
+warning: Submission/ThreeSum/LightMaskErase.lean:51:49: Try `simp at h` instead of `simpa using h`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Submission/ThreeSum/LightMaskErase.lean:67:63: Try `simp at h` instead of `simpa using h`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [9404/9679] Replayed Submission.ThreeSum.OutputDecodeOrder
+warning: Submission/ThreeSum/OutputDecodeOrder.lean:41:19: This simp argument is unused:
+  Nat.succ_eq_add_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.add_mul, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Submission/ThreeSum/OutputDecodeOrder.lean:100:25: This simp argument is unused:
+  Nat.succ_eq_add_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [indices, Nat.add_sub_cancel, Nat.sub_zero, pow_zero, Nat.div_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Submission/ThreeSum/OutputDecodeOrder.lean:106:25: This simp argument is unused:
+  Nat.succ_eq_add_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [indices]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9407/9679] Replayed Submission.ThreeSum.TernarySignedLayout
+warning: Submission/ThreeSum/TernarySignedLayout.lean:16:37: Variable name `hi` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hi
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [9411/9679] Replayed Submission.Boost.PruneCount
+info: Submission/Boost/PruneCount.lean:107:0: 'Boost.count_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9413/9679] Replayed Submission.Boost.Prune
+info: Submission/Boost/Prune.lean:88:0: 'Boost.count_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Submission/Boost/Prune.lean:89:0: 'Boost.prune_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9418/9679] Replayed Submission.Offset.Isolate
+info: Submission/Offset/Isolate.lean:97:0: 'Boost.Offset.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9442/9679] Replayed Submission.Offset.Bridge
+info: Submission/Offset/Bridge.lean:83:0: 'Boost.Offset.batch_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9464/9679] Replayed Submission.Joint.Final
+info: Submission/Joint/Final.lean:67:0: 'Boost.Joint.fromJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9466/9679] Replayed Submission.Paint.Filter
+warning: Submission/Paint/Filter.lean:36:0: automatically included section variable(s) unused in theorem `Boost.Paint.activeL_iff`:
+  [AddCommGroup C]
+  [Fintype C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup C] [Fintype C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/Paint/Filter.lean:42:0: automatically included section variable(s) unused in theorem `Boost.Paint.activeR_iff`:
+  [AddCommGroup C]
+  [Fintype G]
+  [Fintype C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup C] [Fintype G] [Fintype C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/Paint/Filter.lean:50:0: automatically included section variable(s) unused in theorem `Boost.Paint.total_receiver`:
+  [Fintype G]
+  [Fintype E]
+  [Fintype U]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [Fintype E] [Fintype U] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/Paint/Filter.lean:75:0: automatically included section variable(s) unused in theorem `Boost.Paint.marked_passes`:
+  [Fintype G]
+  [Fintype E]
+  [Fintype U]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [Fintype E] [Fintype U] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9467/9679] Replayed Submission.Paint.Left
+warning: Submission/Paint/Left.lean:66:0: automatically included section variable(s) unused in theorem `Boost.Paint.list_left`:
+  [AddCommGroup C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Submission/Paint/Left.lean:92:0: 'Boost.Paint.list_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9469/9679] Replayed Submission.Paint.Card
+warning: Submission/Paint/Card.lean:20:0: automatically included section variable(s) unused in theorem `Boost.Paint.pushed`:
+  [Fintype G]
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/Paint/Card.lean:31:0: automatically included section variable(s) unused in theorem `Boost.Paint.select_iff`:
+  [AddCommGroup C]
+  [Fintype C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup C] [Fintype C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/Paint/Card.lean:38:0: automatically included section variable(s) unused in theorem `Boost.Paint.donor_iff`:
+  [AddCommGroup C]
+  [Fintype C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup C] [Fintype C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9471/9679] Replayed Submission.Paint.Tariff
+warning: Submission/Paint/Tariff.lean:56:0: automatically included section variable(s) unused in theorem `Boost.Paint.keys_count`:
+  [Fintype G]
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/Paint/Tariff.lean:70:0: automatically included section variable(s) unused in theorem `Boost.Paint.tests_count`:
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/Paint/Tariff.lean:91:0: automatically included section variable(s) unused in theorem `Boost.Paint.singles_count`:
+  [Fintype G]
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Submission/Paint/Tariff.lean:122:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9482/9679] Replayed Submission.OAI.LinearAlgebra.MatrixMultiplication.Model
+warning: Submission/OAI/LinearAlgebra/MatrixMultiplication/Model.lean:37:7: `eval.match_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+
+Note: This linter can be disabled with `set_option linter.auxLemma false`
+⚠ [9498/9679] Replayed Submission.Curve.Geometry
+warning: Submission/Curve/Geometry.lean:22:5: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Submission/Curve/Geometry.lean:41:39: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9499/9679] Replayed Submission.Chord.Tests
+warning: Submission/Chord/Tests.lean:26:49: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Submission/Chord/Tests.lean:37:5: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9500/9679] Replayed Submission.Chord.Scene
+warning: Submission/Chord/Scene.lean:68:37: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9506/9679] Replayed Submission.Chord.Defend
+warning: Submission/Chord/Defend.lean:30:37: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9507/9679] Replayed Submission.Chord.Rates
+warning: Submission/Chord/Rates.lean:95:5: Variable name `hX` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hX
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9515/9679] Replayed Submission.Chord.Cover
+warning: Submission/Chord/Cover.lean:48:33: Variable name `o` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _o
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [9581/9679] Replayed Submission.Chord.Coupon
+info: Submission/Chord/Coupon.lean:23:0: 'Boost.Chord.Mirror.coupon' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9602/9679] Replayed Submission.Chord.Weaked
+warning: Submission/Chord/Weaked.lean:82:8: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Submission/Chord/Weaked.lean:129:5: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Submission/Chord/Weaked.lean:167:14: Variable name `r0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _r0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Submission/Chord/Weaked.lean:167:17: Variable name `r1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _r1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Submission/Chord/Weaked.lean:167:20: Variable name `r2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _r2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Submission/Chord/Weaked.lean:209:27: Variable name `h02` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h02
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Submission/Chord/Weaked.lean:210:5: Variable name `h20` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h20
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Submission/Chord/Weaked.lean:212:5: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Submission/Chord/Weaked.lean:212:18: Variable name `hu` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hu
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Submission/Chord/Weaked.lean:331:5: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Submission/Chord/Weaked.lean:371:14: Variable name `r0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _r0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Submission/Chord/Weaked.lean:371:17: Variable name `r1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _r1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Submission/Chord/Weaked.lean:371:20: Variable name `r2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _r2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Submission/Chord/Weaked.lean:549:5: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9614/9679] Replayed Submission.Chord.Frame
+warning: Submission/Chord/Frame.lean:19:13: This simp argument is unused:
+  tri
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [min_def, max_def]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9615/9679] Replayed Submission.Curve.Plane
+warning: Submission/Curve/Plane.lean:57:59: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ℹ [9634/9679] Replayed Submission.Chord.Finish
+info: Submission/Chord/Finish.lean:9:0: 'Boost.Chord.all_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9635/9679] Replayed Submission.Curve.Center
+warning: Submission/Curve/Center.lean:11:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Submission/Curve/Center.lean:22:49: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Submission/Curve/Center.lean:22:53: Unused tactic linter: `skip` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9676/9679] Replayed Submission.Paint.Price
+warning: Submission/Paint/Price.lean:100:354: exponent 161406065776692199916864644611770471094663599439063095470356746461688400874059582971365152469 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+⚠ [9677/9679] Replayed Submission.Paint.Parameters
+warning: Submission/Paint/Parameters.lean:154:32: exponent 1024 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: Submission/Paint/Parameters.lean:321:8: exponent 144973292188039067097428858070717057388270110312204683520947691700783974168268146444617536463120203672677544441462896983108872377698831837474093348859667106021999874768233990846483590733255588842666202454840614472358367973757482938003636504350327653939724355747722758995656566630520997633111274008102978165417158000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+info: Submission/Paint/Parameters.lean:325:0: 'Boost.Paint.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9678/9679] Built Submission (22s)
+info: Submission.lean:43:0: 'Race.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Submission.lean:50:0: 'Race.improves' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Submission.lean:57:0: 'Race.improves390' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Submission.lean:64:0: 'Race.beatsLeaderboard' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Submission.lean:71:0: 'Race.beatsIssue432Exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Submission.lean:78:0: 'Race.beatsProve2MeFan15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Submission.lean:86:0: 'Race.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Submission.lean:87:0: 'Boost.Joint.Rounding.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Submission.lean:94:0: 'Race.belowTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Submission.lean:101:0: 'Race.beatsIssue433Exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (9679 jobs).
+
+=== lake env lean Submission.lean (rc=0, 7.63s) ===
 'Race.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Race.improves' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Race.improves390' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -21,24 +1034,25 @@ Submission/OAI/Geometry/HyperbolicGroups/TangentCone.lean:64:/-- The required ra
 'Race.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Boost.Joint.Rounding.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Race.belowTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Race.beatsIssue433Exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-=== lake env lean VerifyTarget.lean ===
+=== lake env lean VerifyTarget.lean (rc=0, 4.73s) ===
 Race.bound :
   EndStatement.ThreeSum.SolvedInTime
-    (9999999999999999999999690751502664301710 / 5497557528813352946000978989605400000001)
+    (1883799112582219444554276157557467858643 / 1035629400129171912428911630540604384195)
 Race.beatsLeaderboard :
-  9999999999999999999999690751502664301710 / 5497557528813352946000978989605400000001 <
+  1883799112582219444554276157557467858643 / 1035629400129171912428911630540604384195 <
     18189896065625534032 / 10000000000000000000
 Race.belowTarget :
-  9999999999999999999999690751502664301710 / 5497557528813352946000978989605400000001 < 9094948027 / 5000000000
+  1883799112582219444554276157557467858643 / 1035629400129171912428911630540604384195 < 9094948027 / 5000000000
+Race.beatsIssue433Exact :
+  1883799112582219444554276157557467858643 / 1035629400129171912428911630540604384195 <
+    9999999999999999999999690751502664301710 / 5497557528813352946000978989605400000001
 'Race.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Race.beatsLeaderboard' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Race.belowTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Race.beatsIssue433Exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-=== lake env lean Prove2MeCheck.lean ===
-'TrulySubquadratic3SUM.opt12_6054' depends on axioms: [propext, Classical.choice, Quot.sound]
-'TrulySubquadratic3SUM.opt12_6053999999991' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-=== Disk usage (df -h /) ===
-Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
-/dev/disk3s1s1   3.6Ti    13Gi    38Gi    26%    493k  393M    0%   /
+=== lake env lean Prove2MeCheck.lean (rc=0, 4.61s) ===
+'TrulySubquadratic3SUM.ds17_6041453218' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrulySubquadratic3SUM.ds17_6042' depends on axioms: [propext, Classical.choice, Quot.sound]
